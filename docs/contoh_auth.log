@@ -1,0 +1,11 @@
+{"time": "2026-12-02T02:37:00+00:00", "event": "LOGIN_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-1"}
+{"time": "2026-12-02T02:37:00+00:00", "event": "PASSWORD_OK", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "menunggu kode verifikasi"}
+{"time": "2026-12-02T02:37:00+00:00", "event": "OTP_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-2"}
+{"time": "2026-12-02T02:37:00+00:00", "event": "LOGIN_SUCCESS", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "sandi + kode verifikasi valid"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "LOGIN_SUCCESS", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "tanpa verifikasi tambahan (MFA nonaktif)"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "LOGIN_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-1"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "LOGIN_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-2"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "LOGIN_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-3"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "LOGIN_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-4"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "LOGIN_FAIL", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "gagal ke-5"}
+{"time": "2026-12-02T02:37:01+00:00", "event": "ACCOUNT_LOCKED", "user": "mahasiswa", "ip": "127.0.0.1", "detail": "dikunci 60 detik"}
