@@ -1,0 +1,16 @@
+{
+  "name": "ksi-mfa-login",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulasi login MFA/TOTP menggunakan JavaScript dan Node.js",
+  "scripts": {
+    "start": "node app.js",
+    "start:insecure": "node app.js --no-mfa",
+    "test": "node --test tests/*.test.js",
+    "scenarios": "node run-scenarios.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

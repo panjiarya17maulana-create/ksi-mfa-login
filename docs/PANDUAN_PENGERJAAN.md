@@ -13,9 +13,9 @@
 ## B. Langkah dari awal
 1. **Pahami konsepnya** (30 menit): sandi = faktor "apa yang diketahui", kode TOTP = faktor "apa yang dimiliki".
    Server dan aplikasi authenticator berbagi rahasia; keduanya menghitung `HMAC-SHA1(rahasia, waktu/30)` -> 6 digit.
-2. **Jalankan prototipe**: `python app.py`, buka `/login`, masuk dengan `mahasiswa / Latihan#2026`, ambil kode dari `/authenticator`.
-3. **Jalankan pengujian**: `python run_scenarios.py` dan `python -m unittest discover tests -v`.
-4. **Baca kode berurutan**: `totp.py` -> `auth.py` -> `app.py` -> `run_scenarios.py`. Untuk tiap fungsi, tulis satu kalimat penjelasan dengan kata-kata sendiri.
+2. **Jalankan prototipe**: `npm start`, buka `/login`, masuk dengan `mahasiswa / Latihan#2026`, ambil kode dari `/authenticator`.
+3. **Jalankan pengujian**: `npm run scenarios` dan `npm test`.
+4. **Baca kode berurutan**: `totp.js` -> `auth.js` -> `app.js` -> `run-scenarios.js`. Untuk tiap fungsi, tulis satu kalimat penjelasan dengan kata-kata sendiri.
 5. **Kustomisasi** (bagian E) agar karya benar-benar milik kelompok.
 6. **Buat repo GitHub**:
    ```bash
@@ -26,8 +26,7 @@
    ```
    (`.gitignore` sudah mengecualikan `data/users.json` dan log.)
 7. **Ambil screenshot** sendiri, simpan di `report/screenshots/` dengan nama file yang sama.
-8. **Isi laporan**: edit KONFIGURASI di `report/build_report.py`, jalankan `python report/build_report.py`.
-   Nama file otomatis `KSI_FinalProject_<NamaKelompok>.pdf`.
+8. **Susun laporan** menggunakan hasil pengujian dan screenshot di `report/screenshots/`.
 9. **Lampirkan link prompt AI** (bagikan percakapan AI Anda) dan isi baris "Perubahan oleh kelompok" di bagian 8 laporan **dengan jujur**.
 10. **Rekam video demo** (skrip di bagian C), unggah, tempel link ke laporan.
 11. **Kumpulkan** ke ilmu 2 sebelum/pada 22 Des.
@@ -38,9 +37,9 @@
 | 0:00 | Perkenalan kelompok, masalah (sandi bocor), tujuan. |
 | 0:45 | Teknologi: MFA/TOTP, diagram alur di laporan. |
 | 1:30 | **Kondisi A (normal)**: login -> kode dari `/authenticator` -> dashboard. Tunjukkan sandi salah -> pesan generik. |
-| 2:30 | **Kondisi B (bermasalah)**: `python app.py --no-mfa`; "penyerang" masuk hanya dengan sandi. |
+| 2:30 | **Kondisi B (bermasalah)**: `npm run start:insecure`; "penyerang" masuk hanya dengan sandi. |
 | 3:15 | **Kondisi C (setelah kontrol)**: MFA aktif; sandi benar tapi kode salah -> ditolak; 5x salah -> akun terkunci. |
-| 4:15 | Jalankan `python run_scenarios.py` (10/10 sesuai) dan `unittest`. Tunjukkan `logs/auth.log`. |
+| 4:15 | Jalankan `npm run scenarios` (10/10 sesuai) dan `npm test`. Tunjukkan `logs/auth.log`. |
 | 5:15 | Manfaat, keterbatasan (phishing real-time, tanpa HTTPS), kebutuhan penerapan, penutup. |
 Setiap anggota sebaiknya berbicara dan menjelaskan kontribusinya sendiri.
 

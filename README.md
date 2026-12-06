@@ -6,13 +6,13 @@ Prototipe login dua langkah: **kata sandi** lalu **kode verifikasi 6 digit (TOTP
 Semua data sintetis; server hanya berjalan di komputer sendiri (127.0.0.1). Tidak butuh pustaka eksternal.
 
 ## Kebutuhan
-- Python 3.9+ (tanpa `pip install` untuk prototipe)
+- Node.js 18+
 - (Opsional, hanya untuk membuat ulang laporan PDF) `pip install reportlab`
 
 ## Menjalankan prototipe
 ```bash
-python app.py              # MFA aktif   -> buka http://127.0.0.1:8000
-python app.py --no-mfa     # mode rentan (hanya untuk pengujian "kondisi bermasalah")
+npm start                  # MFA aktif   -> buka http://127.0.0.1:8000
+npm run start:insecure     # mode rentan (hanya untuk pengujian "kondisi bermasalah")
 ```
 - Akun latihan: `mahasiswa` / `Latihan#2026`
 - Kode verifikasi dilihat di **http://127.0.0.1:8000/authenticator** (simulator aplikasi authenticator, khusus demo).
@@ -21,25 +21,19 @@ python app.py --no-mfa     # mode rentan (hanya untuk pengujian "kondisi bermasa
 
 ## Menjalankan pengujian
 ```bash
-python run_scenarios.py                   # 10 skenario, 3 kondisi -> results/hasil_pengujian.json
-python -m unittest discover tests -v      # uji unit TOTP (vektor RFC 6238) + uji end-to-end HTTP
+npm run scenarios                         # 10 skenario, 3 kondisi
+npm test                                  # uji TOTP + uji end-to-end HTTP
 ```
-
-## Membuat laporan PDF
-1. Edit bagian **KONFIGURASI** di `report/build_report.py` (nama kelompok, anggota, link).
-2. (Disarankan) ganti gambar di `report/screenshots/` dengan screenshot kelompok sendiri (nama file sama).
-3. `python run_scenarios.py` lalu `python report/build_report.py`
-   -> menghasilkan `KSI_FinalProject_<NamaKelompok>.pdf`.
 
 ## Struktur
 | File | Fungsi |
 |---|---|
-| `totp.py` | HOTP/TOTP (RFC 4226/6238) dengan pustaka standar |
-| `auth.py` | Logika login: PBKDF2, lockout, anti-replay, sesi, audit log |
-| `app.py` | Server web lokal dan halaman HTML |
-| `run_scenarios.py` | Skenario pengujian sistem (normal / bermasalah / setelah kontrol) |
-| `tests/` | Uji unit dan end-to-end |
-| `report/` | Pembuat laporan PDF + screenshot |
+| `totp.js` | HOTP/TOTP (RFC 4226/6238) dengan pustaka bawaan Node.js |
+| `auth.js` | Logika login: PBKDF2, lockout, anti-replay, sesi, audit log |
+| `app.js` | Server web lokal dan halaman HTML |
+| `run-scenarios.js` | Skenario pengujian sistem (normal / bermasalah / setelah kontrol) |
+| `tests/` | Uji unit dan end-to-end Node.js |
+| `report/screenshots/` | Screenshot demo aplikasi |
 | `docs/` | Panduan pengerjaan, skrip video, contoh log |
 
 ## Kontrol keamanan yang diterapkan
